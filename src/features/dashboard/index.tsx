@@ -1,218 +1,66 @@
+import { Link } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
+import { ArrowRight, Blocks, Bot, CircleDot, FileCheck2, GitCommitHorizontal, GitPullRequestArrow, Network, ShieldAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { ConfigDrawer } from '@/components/config-drawer'
-import { Header } from '@/components/layout/header'
-import { Main } from '@/components/layout/main'
-import { TopNav } from '@/components/layout/top-nav'
-import { ProfileDropdown } from '@/components/profile-dropdown'
-import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
-import { Analytics } from './components/analytics'
-import { Overview } from './components/overview'
-import { RecentSales } from './components/recent-sales'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { PageShell } from '@/features/archsentinel/components/page-shell'
+import { SeverityBadge, VerificationBadge } from '@/features/archsentinel/components/status'
+import { queries } from '@/features/archsentinel/api'
+
+const kpiConfig = [
+  ['repositories', 'Connected repositories', Network],
+  ['analyzed_commits', 'Analyzed commits', GitCommitHorizontal],
+  ['components', 'Architecture components', Blocks],
+  ['violations', 'Verified findings', ShieldAlert],
+  ['reviews', 'PR reviews', GitPullRequestArrow],
+  ['benchmark_runs', 'Evaluation runs', Bot],
+] as const
 
 export function Dashboard() {
+  const { data, isLoading, isError } = useQuery({ queryKey: ['overview'], queryFn: queries.overview })
   return (
-    <>
-      {/* ===== Top Heading ===== */}
-      <Header>
-        <TopNav links={topNav} className='me-auto' />
-        <Search />
-        <ThemeSwitch />
-        <ConfigDrawer />
-        <ProfileDropdown />
-      </Header>
-
-      {/* ===== Main ===== */}
-      <Main>
-        <div className='mb-2 flex items-center justify-between space-y-2'>
-          <h1 className='text-2xl font-bold tracking-tight'>Dashboard</h1>
-          <div className='flex items-center space-x-2'>
-            <Button>Download</Button>
-          </div>
+    <PageShell
+      eyebrow='Evidence-backed engineering'
+      title='Architecture intelligence, grounded in code'
+      description='Inspect structural changes, deterministic governance findings, AI evaluations, and architecture decisions from one traceable workspace.'
+      actions={<><Button variant='outline' asChild><Link to='/reports'>Export report</Link></Button><Button asChild><Link to='/demos'>Open Demo Center <ArrowRight className='ms-1 size-4' /></Link></Button></>}
+    >
+      {isError && <div className='rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700'>The API is unavailable. Start it with <code>npm run dev:api</code>.</div>}
+      <div className='grid gap-3 sm:grid-cols-2 xl:grid-cols-3'>
+        {kpiConfig.map(([key, label, Icon]) => (
+          <Card key={key} className='border-slate-200 shadow-sm'>
+            <CardContent className='flex items-center gap-4 p-5'>
+              <div className='flex size-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700'><Icon className='size-5' /></div>
+              <div><p className='text-sm text-muted-foreground'>{label}</p>{isLoading ? <Skeleton className='mt-2 h-7 w-14' /> : <p className='mt-0.5 text-2xl font-semibold tracking-tight'>{data?.kpis?.[key] ?? 0}</p>}</div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <div className='grid gap-5 xl:grid-cols-[1.35fr_0.65fr]'>
+        <Card className='shadow-sm'>
+          <CardHeader className='border-b'><div className='flex items-center justify-between'><div><CardTitle>Recent evidence activity</CardTitle><CardDescription>Persisted findings from the current analyzed revision</CardDescription></div><Button variant='ghost' size='sm' asChild><Link to='/changes'>View changes <ArrowRight className='ms-1 size-4' /></Link></Button></div></CardHeader>
+          <CardContent className='p-0'>
+            {(data?.recent_activity ?? []).map((activity: Record<string, string>) => (
+              <div key={activity.id} className='flex flex-col gap-3 border-b p-5 last:border-b-0 sm:flex-row sm:items-center'>
+                <div className='flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100'><CircleDot className='size-4 text-slate-600' /></div>
+                <div className='min-w-0 flex-1'><p className='truncate text-sm font-medium'>{activity.title}</p><p className='mt-1 text-xs text-muted-foreground'>{new Date(activity.timestamp).toLocaleString()}</p></div>
+                <div className='flex gap-2'><SeverityBadge severity={activity.severity} /><VerificationBadge status='verified' /></div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+        <div className='space-y-5'>
+          <Card className='border-blue-200 bg-gradient-to-br from-blue-50 to-white shadow-sm'>
+            <CardHeader><CardTitle className='flex items-center gap-2'><Network className='size-5 text-blue-700' />Architecture explorer</CardTitle><CardDescription>Navigate modules and every extracted dependency with source-level evidence.</CardDescription></CardHeader>
+            <CardContent><Button className='w-full' asChild><Link to='/architecture'>Explore evidence graph</Link></Button></CardContent>
+          </Card>
+          <Card className='shadow-sm'>
+            <CardHeader><CardTitle className='flex items-center gap-2'><FileCheck2 className='size-5 text-indigo-600' />Record integrity</CardTitle></CardHeader>
+            <CardContent className='space-y-3 text-sm'><div className='flex justify-between'><span className='text-muted-foreground'>ADRs tracked</span><span className='font-semibold'>{data?.kpis?.adrs ?? 0}</span></div><div className='flex justify-between'><span className='text-muted-foreground'>AI findings published</span><span className='font-semibold'>0</span></div><p className='border-t pt-3 text-xs leading-5 text-muted-foreground'>{data?.methodology}</p></CardContent>
+          </Card>
         </div>
-        <Tabs
-          orientation='vertical'
-          defaultValue='overview'
-          className='space-y-4'
-        >
-          <div className='w-full overflow-x-auto pb-2'>
-            <TabsList>
-              <TabsTrigger value='overview'>Overview</TabsTrigger>
-              <TabsTrigger value='analytics'>Analytics</TabsTrigger>
-              <TabsTrigger value='reports' disabled>
-                Reports
-              </TabsTrigger>
-              <TabsTrigger value='notifications' disabled>
-                Notifications
-              </TabsTrigger>
-            </TabsList>
-          </div>
-          <TabsContent value='overview' className='space-y-4'>
-            <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
-                    Total Revenue
-                  </CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>$45,231.89</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +20.1% from last month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
-                    Subscriptions
-                  </CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
-                    <circle cx='9' cy='7' r='4' />
-                    <path d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>+2350</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +180.1% from last month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>Sales</CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <rect width='20' height='14' x='2' y='5' rx='2' />
-                    <path d='M2 10h20' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>+12,234</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +19% from last month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
-                    Active Now
-                  </CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <path d='M22 12h-4l-3 9L9 3l-3 9H2' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>+573</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +201 since last hour
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-            <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
-              <Card className='col-span-1 lg:col-span-4'>
-                <CardHeader>
-                  <CardTitle>Overview</CardTitle>
-                </CardHeader>
-                <CardContent className='ps-2'>
-                  <Overview />
-                </CardContent>
-              </Card>
-              <Card className='col-span-1 lg:col-span-3'>
-                <CardHeader>
-                  <CardTitle>Recent Sales</CardTitle>
-                  <CardDescription>
-                    You made 265 sales this month.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <RecentSales />
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-          <TabsContent value='analytics' className='space-y-4'>
-            <Analytics />
-          </TabsContent>
-        </Tabs>
-      </Main>
-    </>
+      </div>
+    </PageShell>
   )
 }
-
-const topNav = [
-  {
-    title: 'Overview',
-    href: 'dashboard/overview',
-    isActive: true,
-    disabled: false,
-  },
-  {
-    title: 'Customers',
-    href: 'dashboard/customers',
-    isActive: false,
-    disabled: true,
-  },
-  {
-    title: 'Products',
-    href: 'dashboard/products',
-    isActive: false,
-    disabled: true,
-  },
-  {
-    title: 'Settings',
-    href: 'dashboard/settings',
-    isActive: false,
-    disabled: true,
-  },
-]

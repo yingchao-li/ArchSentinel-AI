@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "ARCH-DEP-002",
+      "description": "API handlers must use domain/application ports instead of low-level persistence adapters.",
+      "source_module": "api",
+      "forbidden_target_module": "persistence",
+      "severity": "high"
+    }
+  ]
+}
+

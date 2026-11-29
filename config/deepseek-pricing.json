@@ -1,0 +1,25 @@
+{
+  "currency": "USD",
+  "unit_tokens": 1000000,
+  "effective_date": "2026-09-10",
+  "retrieved_date": "2026-11-29",
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "peak_windows_utc": [
+    {"days": [0, 1, 2, 3, 4], "start": "01:00", "end": "04:00"},
+    {"days": [0, 1, 2, 3, 4], "start": "06:00", "end": "10:00"}
+  ],
+  "models": {
+    "deepseek-flash": {
+      "display_name": "DeepSeek V4.1 Flash",
+      "input_cache_hit": {"off_peak": 0.003, "peak": 0.006},
+      "input_cache_miss": {"off_peak": 0.15, "peak": 0.3},
+      "output": {"off_peak": 0.6, "peak": 1.2}
+    },
+    "deepseek-v4-pro": {
+      "display_name": "DeepSeek V4 Pro",
+      "input_cache_hit": {"off_peak": 0.022, "peak": 0.044},
+      "input_cache_miss": {"off_peak": 0.66, "peak": 1.32},
+      "output": {"off_peak": 1.98, "peak": 3.96}
+    }
+  }
+}

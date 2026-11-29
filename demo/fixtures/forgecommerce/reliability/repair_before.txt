@@ -1,0 +1,3 @@
+FAILED test_reservation_rolls_back_on_erp_timeout
+Expected reservation state: released
+Actual reservation state: committed

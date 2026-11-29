@@ -1,0 +1,32 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "ForgeCommerce API", "version": "1.0.0"},
+  "paths": {
+    "/inventory/{sku}": {
+      "get": {
+        "parameters": [{"name": "sku", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Inventory item"}}
+      }
+    },
+    "/orders": {
+      "post": {
+        "parameters": [],
+        "responses": {"201": {"description": "Created"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "InventoryItem": {
+        "type": "object",
+        "required": ["sku", "available"],
+        "properties": {
+          "sku": {"type": "string"},
+          "available": {"type": "integer"},
+          "warehouse": {"type": "string"}
+        }
+      }
+    }
+  }
+}
+

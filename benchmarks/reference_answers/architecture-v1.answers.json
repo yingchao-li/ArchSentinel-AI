@@ -1,0 +1,21 @@
+{
+  "dataset": "ArchSentinel Architecture Benchmark v1",
+  "version": "1.0.0",
+  "answers": [
+    {"id":"api-001","expected_findings":["removed_endpoint"],"reference_answer":"Removing a supported operation is backward incompatible."},
+    {"id":"api-002","expected_findings":["new_required_parameter"],"reference_answer":"Existing clients do not provide the new required header."},
+    {"id":"api-003","expected_findings":["removed_response_field"],"reference_answer":"Consumers relying on available will fail."},
+    {"id":"drift-001","expected_findings":["forbidden_dependency"],"reference_answer":"API depends directly on persistence."},
+    {"id":"drift-002","expected_findings":["removed_component_reference"],"reference_answer":"The ADR evidence link is stale."},
+    {"id":"drift-003","expected_findings":["documented_dependency_changed"],"reference_answer":"Documentation must be reviewed against the extracted edge."},
+    {"id":"dep-001","expected_findings":["forbidden_dependency"],"reference_answer":"Use a domain port instead of the adapter."},
+    {"id":"dep-002","expected_findings":["circular_dependency"],"reference_answer":"The strongly connected component contains both modules."},
+    {"id":"dep-003","expected_findings":[],"reference_answer":"No violation: the configured boundary permits this edge."},
+    {"id":"rel-001","expected_findings":["missing_compensation"],"reference_answer":"The failing test verifies rollback is missing."},
+    {"id":"rel-002","expected_findings":["unbounded_retry"],"reference_answer":"Bound retries and expose terminal failure."},
+    {"id":"rel-003","expected_findings":["verified_resolution"],"reference_answer":"Resolution is verified by the passing targeted test."},
+    {"id":"adr-001","expected_findings":["explicit_tradeoff","validation_plan"],"reference_answer":"Prefer a compensating workflow with measurable validation."},
+    {"id":"adr-002","expected_findings":["alternative_comparison"],"reference_answer":"The choice depends on consistency and latency constraints."},
+    {"id":"adr-003","expected_findings":["human_approval_required"],"reference_answer":"Keep the record in draft until human approval."}
+  ]
+}

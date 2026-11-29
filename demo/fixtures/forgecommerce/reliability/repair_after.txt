@@ -1,0 +1,2 @@
+PASSED test_reservation_rolls_back_on_erp_timeout
+Reservation state after ERP timeout: released

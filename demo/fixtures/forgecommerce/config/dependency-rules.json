@@ -1,0 +1,4 @@
+{
+  "allowed": ["web -> client", "api -> orders", "orders -> inventory", "orders -> pricing"],
+  "forbidden": ["api -> persistence"]
+}

@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: archsentinel
+      POSTGRES_USER: archsentinel
+      POSTGRES_PASSWORD: archsentinel-local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archsentinel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - archsentinel_postgres:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      ARCHSENTINEL_DATABASE_URL: postgresql+psycopg://archsentinel:archsentinel-local@postgres:5432/archsentinel
+      ARCHSENTINEL_CORS_ORIGINS: http://localhost:5173,http://localhost:8080
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["python", "/workspace/apps/worker/worker.py"]
+    environment:
+      ARCHSENTINEL_DATABASE_URL: postgresql+psycopg://archsentinel:archsentinel-local@postgres:5432/archsentinel
+    volumes:
+      - ./apps/worker:/workspace/apps/worker:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        VITE_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  archsentinel_postgres:
+

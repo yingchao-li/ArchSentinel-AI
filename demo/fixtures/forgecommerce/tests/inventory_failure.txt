@@ -1,0 +1,4 @@
+FAILED tests/test_inventory.py::test_reservation_rolls_back_on_erp_timeout
+AssertionError: local reservation remained committed after ERP timeout
+Evidence: inventory/service.py:10 -> erp/client.py:2
+

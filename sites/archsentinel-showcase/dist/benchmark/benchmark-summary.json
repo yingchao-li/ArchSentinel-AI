@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-29T00:55:21.373507+00:00",
+  "run_id": "deepseek-20261129004541-1dfb959a",
+  "name": "Authorized two-case DeepSeek smoke test",
+  "status": "completed",
+  "is_fixture": false,
+  "provider": "deepseek",
+  "dataset": "architecture-v1",
+  "configuration": {
+    "case_ids": [
+      "api-001",
+      "api-002"
+    ],
+    "model_ids": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "strategies": [
+      "direct",
+      "evidence_grounded"
+    ]
+  },
+  "completed_evaluations": 8,
+  "total_evaluations": 8,
+  "budget_usd": 2.0,
+  "recorded_cost_usd": 0.006786,
+  "cost_label": "Calculated from provider-reported token usage and the versioned pricing catalog.",
+  "comparisons": [
+    {
+      "model_id": "deepseek-flash",
+      "strategy": "direct",
+      "completed": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "citation_validity": 0.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "model_id": "deepseek-flash",
+      "strategy": "evidence_grounded",
+      "completed": 2,
+      "precision": 0.166667,
+      "recall": 0.5,
+      "f1": 0.25,
+      "citation_validity": 1.0,
+      "unsupported_claim_rate": 0.833333
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "strategy": "direct",
+      "completed": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "citation_validity": 0.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "strategy": "evidence_grounded",
+      "completed": 2,
+      "precision": 0.166667,
+      "recall": 0.5,
+      "f1": 0.25,
+      "citation_validity": 1.0,
+      "unsupported_claim_rate": 0.833333
+    }
+  ],
+  "categories": [
+    {
+      "category": "API Compatibility",
+      "completed": 8,
+      "f1": 0.125,
+      "citation_validity": 0.5,
+      "unsupported_claim_rate": 0.416667
+    }
+  ],
+  "methodology": [
+    "Both strategies use the same selected scenarios and scoring rubrics from the 15-scenario benchmark dataset.",
+    "Reference answers are loaded only by the local deterministic grader after model execution.",
+    "Evidence citations are checked against files and line ranges in the analyzed synthetic repository.",
+    "Only final structured model answers are persisted; private reasoning traces are neither requested nor stored."
+  ],
+  "limitations": [
+    "The benchmark uses a synthetic repository and a small curated dataset.",
+    "Finding labels are graded deterministically; subjective architecture advice is flagged for human review.",
+    "Provider behavior, routing, and pricing can change after the recorded execution date.",
+    "A single run does not establish statistical significance; repeat runs are recommended."
+  ]
+}

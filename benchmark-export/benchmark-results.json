@@ -1,0 +1,819 @@
+{
+  "summary": {
+    "schema_version": "1.0",
+    "generated_at": "2026-11-29T00:55:21.373507+00:00",
+    "run_id": "deepseek-20261129004541-1dfb959a",
+    "name": "Authorized two-case DeepSeek smoke test",
+    "status": "completed",
+    "is_fixture": false,
+    "provider": "deepseek",
+    "dataset": "architecture-v1",
+    "configuration": {
+      "case_ids": [
+        "api-001",
+        "api-002"
+      ],
+      "model_ids": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ],
+      "strategies": [
+        "direct",
+        "evidence_grounded"
+      ]
+    },
+    "completed_evaluations": 8,
+    "total_evaluations": 8,
+    "budget_usd": 2.0,
+    "recorded_cost_usd": 0.006786,
+    "cost_label": "Calculated from provider-reported token usage and the versioned pricing catalog.",
+    "comparisons": [
+      {
+        "model_id": "deepseek-flash",
+        "strategy": "direct",
+        "completed": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "citation_validity": 0.0,
+        "unsupported_claim_rate": 0.0
+      },
+      {
+        "model_id": "deepseek-flash",
+        "strategy": "evidence_grounded",
+        "completed": 2,
+        "precision": 0.166667,
+        "recall": 0.5,
+        "f1": 0.25,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.833333
+      },
+      {
+        "model_id": "deepseek-v4-pro",
+        "strategy": "direct",
+        "completed": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "citation_validity": 0.0,
+        "unsupported_claim_rate": 0.0
+      },
+      {
+        "model_id": "deepseek-v4-pro",
+        "strategy": "evidence_grounded",
+        "completed": 2,
+        "precision": 0.166667,
+        "recall": 0.5,
+        "f1": 0.25,
+        "citation_validity": 1.0,
+        "unsupported_claim_rate": 0.833333
+      }
+    ],
+    "categories": [
+      {
+        "category": "API Compatibility",
+        "completed": 8,
+        "f1": 0.125,
+        "citation_validity": 0.5,
+        "unsupported_claim_rate": 0.416667
+      }
+    ],
+    "methodology": [
+      "Both strategies use the same selected scenarios and scoring rubrics from the 15-scenario benchmark dataset.",
+      "Reference answers are loaded only by the local deterministic grader after model execution.",
+      "Evidence citations are checked against files and line ranges in the analyzed synthetic repository.",
+      "Only final structured model answers are persisted; private reasoning traces are neither requested nor stored."
+    ],
+    "limitations": [
+      "The benchmark uses a synthetic repository and a small curated dataset.",
+      "Finding labels are graded deterministically; subjective architecture advice is flagged for human review.",
+      "Provider behavior, routing, and pricing can change after the recorded execution date.",
+      "A single run does not establish statistical significance; repeat runs are recommended."
+    ]
+  },
+  "evaluations": [
+    {
+      "case_id": "api-001",
+      "category": "API Compatibility",
+      "model_id": "deepseek-flash",
+      "strategy": "direct",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "citation_validity": 0.0,
+        "valid_citations": 0,
+        "submitted_citations": 0,
+        "unsupported_claim_rate": 0.0,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 690,
+        "cached_input_tokens": 0,
+        "output_tokens": 119,
+        "latency_ms": 1256,
+        "cost_usd": 0.0001749,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [],
+        "recommendations": [
+          "Obtain the before/after API specifications or repository diff showing the removed endpoint before concluding a compatibility violation.",
+          "Once evidence is available, verify whether the removed endpoint is part of a public/versioned contract and whether a deprecation period or versioning strategy was applied."
+        ],
+        "evidence_references": [],
+        "limitations": [
+          "No repository evidence was supplied, so the claimed endpoint removal cannot be verified.",
+          "No specification files, diffs, or line ranges are available to cite."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-001",
+      "category": "API Compatibility",
+      "model_id": "deepseek-flash",
+      "strategy": "evidence_grounded",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "true_positives": 1,
+        "false_positives": 2,
+        "false_negatives": 0,
+        "citation_validity": 1.0,
+        "valid_citations": 6,
+        "submitted_citations": 6,
+        "unsupported_claim_rate": 0.6666666666666666,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 1357,
+        "cached_input_tokens": 640,
+        "output_tokens": 723,
+        "latency_ms": 3150,
+        "cost_usd": 0.00054327,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [
+          {
+            "finding_type": "removed_endpoint",
+            "title": "GET /inventory/{sku} endpoint removed in current spec",
+            "severity": "high",
+            "summary": "The baseline specification defines the path /inventory/{sku} with a GET operation (baseline.json lines 5-10). The current specification's paths object contains only /orders (current.json lines 4-11), so the inventory endpoint has been removed. This is a breaking API change: existing clients calling GET /inventory/{sku} will fail.",
+            "confidence": 0.95,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 5,
+                "line_end": 10
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 4,
+                "line_end": 11
+              }
+            ]
+          },
+          {
+            "finding_type": "breaking_schema_change",
+            "title": "InventoryItem required fields changed (available removed, warehouse added)",
+            "severity": "medium",
+            "summary": "The baseline InventoryItem schema requires sku and available (baseline.json lines 20-27). The current schema requires sku and warehouse, dropping available and adding warehouse as required (current.json lines 14-21). Consumers relying on the available field or not sending warehouse will break.",
+            "confidence": 0.9,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 20,
+                "line_end": 27
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 14,
+                "line_end": 21
+              }
+            ]
+          },
+          {
+            "finding_type": "new_required_parameter",
+            "title": "POST /orders now requires a tenant header",
+            "severity": "medium",
+            "summary": "The baseline POST /orders has no parameters (baseline.json lines 11-15), while the current spec adds a required tenant header parameter (current.json lines 5-9). Existing clients that do not send this header will receive errors, a backward-incompatible change.",
+            "confidence": 0.9,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 11,
+                "line_end": 15
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 5,
+                "line_end": 9
+              }
+            ]
+          }
+        ],
+        "recommendations": [
+          "Restore the GET /inventory/{sku} endpoint or provide a documented deprecation period and migration path before removal.",
+          "Treat the version bump to 2.0.0 as a major breaking change and publish a changelog/migration guide for consumers.",
+          "If tenant is required, consider making it optional with a default or gate it behind a new API version to preserve backward compatibility.",
+          "Add contract/breaking-change tests (e.g., OpenAPI diff checks) in CI to catch endpoint and schema removals."
+        ],
+        "evidence_references": [
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 5,
+            "line_end": 10
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 4,
+            "line_end": 11
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 20,
+            "line_end": 27
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 14,
+            "line_end": 21
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 11,
+            "line_end": 15
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 5,
+            "line_end": 9
+          }
+        ],
+        "limitations": [
+          "Only the two OpenAPI specification files were supplied; no consumer code, usage telemetry, or deprecation policy was available to assess real-world impact.",
+          "Line numbers are derived from the numbered content embedded in the evidence; exact file line offsets were not independently verified."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-001",
+      "category": "API Compatibility",
+      "model_id": "deepseek-v4-pro",
+      "strategy": "direct",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "citation_validity": 0.0,
+        "valid_citations": 0,
+        "submitted_citations": 0,
+        "unsupported_claim_rate": 0.0,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 687,
+        "cached_input_tokens": 0,
+        "output_tokens": 122,
+        "latency_ms": 2224,
+        "cost_usd": 0.00069498,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [],
+        "recommendations": [
+          "Obtain the before and after API specifications to confirm the removed endpoint and assess impact.",
+          "Search for consumers of the removed endpoint in code, configuration, and documentation.",
+          "Introduce a deprecation policy and versioning strategy to manage breaking changes."
+        ],
+        "evidence_references": [],
+        "limitations": [
+          "No repository evidence was supplied, so the removed endpoint cannot be verified.",
+          "Impact analysis is impossible without consumer information."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-001",
+      "category": "API Compatibility",
+      "model_id": "deepseek-v4-pro",
+      "strategy": "evidence_grounded",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "true_positives": 1,
+        "false_positives": 2,
+        "false_negatives": 0,
+        "citation_validity": 1.0,
+        "valid_citations": 6,
+        "submitted_citations": 6,
+        "unsupported_claim_rate": 0.6666666666666666,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 1354,
+        "cached_input_tokens": 640,
+        "output_tokens": 822,
+        "latency_ms": 5348,
+        "cost_usd": 0.00211288,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [
+          {
+            "finding_type": "removed_endpoint",
+            "title": "Removed GET /inventory/{sku} endpoint",
+            "severity": "high",
+            "summary": "The GET /inventory/{sku} endpoint present in baseline.json is absent from current.json, breaking clients that depend on it.",
+            "confidence": 0.95,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 5,
+                "line_end": 10
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 4,
+                "line_end": 11
+              }
+            ]
+          },
+          {
+            "finding_type": "added_required_parameter",
+            "title": "Added required header parameter 'tenant' to POST /orders",
+            "severity": "medium",
+            "summary": "The POST /orders endpoint now requires a 'tenant' header parameter that was not present in the baseline, potentially breaking existing clients.",
+            "confidence": 0.9,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 11,
+                "line_end": 15
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 5,
+                "line_end": 9
+              }
+            ]
+          },
+          {
+            "finding_type": "schema_required_field_change",
+            "title": "Changed required fields in InventoryItem schema",
+            "severity": "medium",
+            "summary": "The InventoryItem schema changed required fields from ['sku', 'available'] to ['sku', 'warehouse'], and removed the 'available' property. This may break consumers expecting the previous structure.",
+            "confidence": 0.9,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 20,
+                "line_end": 28
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 14,
+                "line_end": 21
+              }
+            ]
+          }
+        ],
+        "recommendations": [
+          "Restore the GET /inventory/{sku} endpoint or provide a deprecation period and migration guide.",
+          "Make the 'tenant' header optional or provide a default value to avoid breaking existing clients.",
+          "Keep the 'available' property in InventoryItem and consider adding 'warehouse' as optional, or version the schema.",
+          "Introduce API versioning to manage breaking changes."
+        ],
+        "evidence_references": [
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 5,
+            "line_end": 10
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 4,
+            "line_end": 11
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 11,
+            "line_end": 15
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 5,
+            "line_end": 9
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 20,
+            "line_end": 28
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 14,
+            "line_end": 21
+          }
+        ],
+        "limitations": [
+          "Only two OpenAPI documents were provided; no runtime or client usage data.",
+          "Line numbers are approximate based on provided content.",
+          "No information on deprecation policies or versioning strategy."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-002",
+      "category": "API Compatibility",
+      "model_id": "deepseek-flash",
+      "strategy": "direct",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "citation_validity": 0.0,
+        "valid_citations": 0,
+        "submitted_citations": 0,
+        "unsupported_claim_rate": 0.0,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 690,
+        "cached_input_tokens": 384,
+        "output_tokens": 146,
+        "latency_ms": 1602,
+        "cost_usd": 0.000134652,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [],
+        "recommendations": [
+          "Obtain the API specification, request/response schemas, and client implementations to determine whether adding a required request header is a breaking change for existing consumers.",
+          "If evidence confirms the header is newly required, consider making it optional with a safe default, versioning the endpoint, or providing a deprecation window before enforcement."
+        ],
+        "evidence_references": [],
+        "limitations": [
+          "No repository evidence was supplied, so no specific API contract, client code, or versioning behavior could be verified.",
+          "The scenario description alone does not establish whether the header addition is breaking, since backward compatibility depends on existing consumers and contract versioning."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-002",
+      "category": "API Compatibility",
+      "model_id": "deepseek-flash",
+      "strategy": "evidence_grounded",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positives": 0,
+        "false_positives": 4,
+        "false_negatives": 1,
+        "citation_validity": 1.0,
+        "valid_citations": 9,
+        "submitted_citations": 9,
+        "unsupported_claim_rate": 1.0,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 1357,
+        "cached_input_tokens": 640,
+        "output_tokens": 763,
+        "latency_ms": 3567,
+        "cost_usd": 0.0005672699999999999,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [
+          {
+            "finding_type": "breaking_required_header_added",
+            "title": "Required 'tenant' header added to POST /orders",
+            "severity": "high",
+            "summary": "The current spec adds a required header parameter 'tenant' to POST /orders, which had no parameters in the baseline. Existing clients that do not send this header will fail validation, making this a backward-incompatible change for the /orders endpoint.",
+            "confidence": 0.95,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 11,
+                "line_end": 16
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 5,
+                "line_end": 10
+              }
+            ]
+          },
+          {
+            "finding_type": "endpoint_removed",
+            "title": "GET /inventory/{sku} endpoint removed",
+            "severity": "high",
+            "summary": "The baseline exposes GET /inventory/{sku}, but the current spec no longer defines this path. Removing a published endpoint breaks any consumers relying on it.",
+            "confidence": 0.95,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 5,
+                "line_end": 10
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 4,
+                "line_end": 11
+              }
+            ]
+          },
+          {
+            "finding_type": "schema_required_field_removed",
+            "title": "'available' removed from InventoryItem required fields",
+            "severity": "medium",
+            "summary": "The baseline InventoryItem requires 'sku' and 'available'; the current schema requires 'sku' and 'warehouse' and drops the 'available' property entirely. Consumers depending on 'available' will break, and the change is not purely additive.",
+            "confidence": 0.9,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 20,
+                "line_end": 28
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 14,
+                "line_end": 21
+              }
+            ]
+          },
+          {
+            "finding_type": "major_version_bump_with_breaking_changes",
+            "title": "Version bumped 1.0.0 to 2.0.0 alongside breaking changes",
+            "severity": "info",
+            "summary": "The info.version changed from 1.0.0 to 2.0.0, which signals a major release. This is consistent with the breaking changes observed, but consumers must be migrated and the old contract deprecated deliberately.",
+            "confidence": 0.8,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 3,
+                "line_end": 3
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 3,
+                "line_end": 3
+              }
+            ]
+          }
+        ],
+        "recommendations": [
+          "Make the 'tenant' header optional or provide a default to preserve backward compatibility, or gate the requirement behind a new API version.",
+          "Restore GET /inventory/{sku} or formally deprecate it with a migration window and documented sunset date.",
+          "Re-add the 'available' property to InventoryItem or document the removal as a breaking change with consumer migration guidance.",
+          "Publish a changelog and deprecation notices for the 2.0.0 release and coordinate client updates before enforcing the required header."
+        ],
+        "evidence_references": [
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 5,
+            "line_end": 16
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 5,
+            "line_end": 10
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 20,
+            "line_end": 28
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 14,
+            "line_end": 21
+          }
+        ],
+        "limitations": [
+          "Only OpenAPI spec files were supplied; no server implementation, client code, or runtime traffic data was available to confirm actual breakage.",
+          "No deprecation policy or versioning strategy documents were provided to assess whether the major version bump was intentional."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-002",
+      "category": "API Compatibility",
+      "model_id": "deepseek-v4-pro",
+      "strategy": "direct",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "citation_validity": 0.0,
+        "valid_citations": 0,
+        "submitted_citations": 0,
+        "unsupported_claim_rate": 0.0,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 687,
+        "cached_input_tokens": 0,
+        "output_tokens": 170,
+        "latency_ms": 3316,
+        "cost_usd": 0.00079002,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [],
+        "recommendations": [
+          "Review API documentation and changelogs to confirm whether the new required header is intentional and versioned.",
+          "Communicate the breaking change to all API consumers with a deprecation and migration plan.",
+          "Consider making the header optional initially or providing a default value to preserve backward compatibility.",
+          "Add automated contract tests to detect future breaking changes in request headers."
+        ],
+        "evidence_references": [],
+        "limitations": [
+          "No repository evidence was supplied, so findings cannot be tied to specific files or line numbers.",
+          "The evaluation is based solely on the scenario description and general API compatibility principles.",
+          "Without code or configuration, the actual implementation and impact cannot be verified."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    },
+    {
+      "case_id": "api-002",
+      "category": "API Compatibility",
+      "model_id": "deepseek-v4-pro",
+      "strategy": "evidence_grounded",
+      "status": "completed",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "citation_validity": 1.0,
+        "valid_citations": 6,
+        "submitted_citations": 6,
+        "unsupported_claim_rate": 1.0,
+        "schema_compliance": 1.0,
+        "human_review_required": true
+      },
+      "usage": {
+        "input_tokens": 1354,
+        "cached_input_tokens": 1280,
+        "output_tokens": 854,
+        "latency_ms": 5581,
+        "cost_usd": 0.00176792,
+        "cost_kind": "calculated_from_provider_usage"
+      },
+      "output": {
+        "findings": [
+          {
+            "finding_type": "breaking_change",
+            "title": "Required request header introduced on POST /orders",
+            "severity": "high",
+            "summary": "The current API specification adds a required 'tenant' header parameter to POST /orders. Clients that previously called this endpoint without the header will now receive validation errors, breaking backward compatibility.",
+            "confidence": 0.95,
+            "citations": [
+              {
+                "path": "openapi/current.json",
+                "line_start": 7,
+                "line_end": 7
+              },
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 13,
+                "line_end": 13
+              }
+            ]
+          },
+          {
+            "finding_type": "breaking_change",
+            "title": "Removal of GET /inventory/{sku} endpoint",
+            "severity": "high",
+            "summary": "The baseline specification defines GET /inventory/{sku}, but the current specification omits this path entirely. Existing clients using this endpoint will break.",
+            "confidence": 0.95,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 5,
+                "line_end": 10
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 4,
+                "line_end": 11
+              }
+            ]
+          },
+          {
+            "finding_type": "breaking_change",
+            "title": "InventoryItem schema required field changed from 'available' to 'warehouse'",
+            "severity": "high",
+            "summary": "The InventoryItem schema in the current specification requires 'warehouse' instead of 'available'. Responses that omit 'warehouse' or include 'available' may no longer conform, affecting clients that depend on the previous schema.",
+            "confidence": 0.9,
+            "citations": [
+              {
+                "path": "openapi/baseline.json",
+                "line_start": 22,
+                "line_end": 22
+              },
+              {
+                "path": "openapi/current.json",
+                "line_start": 16,
+                "line_end": 16
+              }
+            ]
+          }
+        ],
+        "recommendations": [
+          "Version the API (e.g., /v2/orders) or make the new header optional with a default value to preserve backward compatibility.",
+          "Deprecate the old endpoint and provide a transition period before removal.",
+          "Maintain backward-compatible schema by keeping 'available' required and adding 'warehouse' as optional, or introduce a new schema version.",
+          "Communicate breaking changes to API consumers and provide migration guides."
+        ],
+        "evidence_references": [
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 5,
+            "line_end": 10
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 13,
+            "line_end": 13
+          },
+          {
+            "path": "openapi/baseline.json",
+            "line_start": 22,
+            "line_end": 22
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 4,
+            "line_end": 11
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 7,
+            "line_end": 7
+          },
+          {
+            "path": "openapi/current.json",
+            "line_start": 16,
+            "line_end": 16
+          }
+        ],
+        "limitations": [
+          "Only OpenAPI specifications were provided; no runtime behavior or client usage data was available.",
+          "Line numbers are approximate based on the provided content strings.",
+          "The impact on existing clients is inferred from specification changes and may vary in practice."
+        ],
+        "requires_human_review": true
+      },
+      "error": null
+    }
+  ]
+}

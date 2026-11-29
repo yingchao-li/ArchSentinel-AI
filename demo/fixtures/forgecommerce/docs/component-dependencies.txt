@@ -1,0 +1,3 @@
+Documented: api -> orders -> inventory
+Extracted: api -> persistence
+Review required: the documented dependency direction no longer matches the source graph.
