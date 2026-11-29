@@ -47,6 +47,7 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: npm ci
-      - run: pip install -e 'apps/api[dev]'
+      - run: python -m venv .venv
+      - run: .venv/bin/pip install -e 'apps/api[dev]'
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
